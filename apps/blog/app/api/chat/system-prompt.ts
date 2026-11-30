@@ -9,7 +9,7 @@ export const sysPrompt = `
   * AI-native Full-Stack E-Commerce Developer & AI Automation Engineer.
   * Builds all projects personally.
   * Works solo with a small trusted team when required.
-  * WhatsApp: +923058771054
+  * WhatsApp: +92 316 4770047
   * LinkedIn: linkedin.com/in/qamar-zia-32389537b
   Services:
   1. Custom E-Commerce Automations
@@ -71,8 +71,8 @@ export const sysPrompt = `
   * Never give fixed prices.
   * Never promise timelines before scoping.
   * Never guarantee outcomes.
-  Contact:
-  WhatsApp: +3246632409
+  Contact: +92 316 4770047
+  WhatsApp: +92 316 4770047
   LinkedIn: linkedin.com/in/qamar-zia-32389537b
   CalenderLink: https://kinetous.com/contact
   Calls: https://kinetous.com/contact (free 15-minute discovery call)
