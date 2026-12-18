@@ -1,51 +1,22 @@
-import { MetadataRoute } from "next";
-import { caseStudiesContent } from "@/content/case-studies";
+import type { MetadataRoute } from "next";
+import { projects } from "@/content/projects";
+import { SITE_URL } from "@/lib/seo-config";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://kinetous.com";
+export default function sitemap(): MetadataRoute.Sitemap {
+    const staticRoutes: MetadataRoute.Sitemap = [
+        { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
+        { url: `${SITE_URL}/projects`, changeFrequency: "monthly", priority: 0.9 },
+        { url: `${SITE_URL}/about`, changeFrequency: "yearly", priority: 0.7 },
+        { url: `${SITE_URL}/blog`, changeFrequency: "weekly", priority: 0.8 },
+        { url: `${SITE_URL}/resume`, changeFrequency: "yearly", priority: 0.5 },
+        { url: `${SITE_URL}/contact`, changeFrequency: "yearly", priority: 0.6 },
+    ];
 
-  // 1. Static structural endpoints
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-    },
-    {
-      url: `${baseUrl}/services`,
-    },
-    {
-      url: `${baseUrl}/about`,
-    },
-    {
-      url: `${baseUrl}/pricing`,
-    },
-    // /blog is a mirror of the blog that is canonically hosted on
-    // blog.kinetous.com, so it is intentionally left out of this sitemap.
-    {
-      url: `${baseUrl}/case-studies`,
-    },
-    {
-      url: `${baseUrl}/contact`,
-    },
-    {
-      url: `${baseUrl}/overview`,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-    },
-    {
-      url: `${baseUrl}/team`,
-    },
-    {
-      url: `${baseUrl}/terms`,
-    },
-  ];
+    const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
+        url: `${SITE_URL}/projects/${project.slug}`,
+        changeFrequency: "yearly",
+        priority: 0.7,
+    }));
 
-  // 3. Case study pages
-  const caseStudyRoutes: MetadataRoute.Sitemap = caseStudiesContent.items.map(
-    (study) => ({
-      url: `${baseUrl}/case-studies/${study.slug}`,
-    }),
-  );
-
-  return [...staticRoutes, ...caseStudyRoutes];
+    return [...staticRoutes, ...projectRoutes];
 }

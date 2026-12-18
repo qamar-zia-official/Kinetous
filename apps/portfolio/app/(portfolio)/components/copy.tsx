@@ -7,8 +7,8 @@ export default function Copy() {
       </span>
       <span className="flex flex-col gap-2">
         <h1 className="text-4xl">
-          I build <b className="underline italic">AI-powered products</b> and
-          the systems behind them.
+          I build <b className="underline">AI-powered products</b> and the
+          systems behind them.
         </h1>
         <p
           className="text-md"

@@ -106,7 +106,7 @@ export default function ChatWidget() {
         <PopoverTrigger
           aria-label={open ? "Close chat" : "Chat with AI"}
           className={cn(
-            "fixed bottom-6 right-6 z-[100] flex items-center gap-2 rounded-full border border-blue-700 px-4 py-4 shadow-lg transition-transform hover:-translate-y-0.5 active:translate-y-0",
+            "fixed bottom-6 right-6 z-100 flex items-center gap-2 rounded-full border border-blue-700 px-4 py-4 shadow-lg transition-transform hover:-translate-y-0.5 active:translate-y-0",
           )}
         >
           {open ? "Close" : "Chat With AI"}

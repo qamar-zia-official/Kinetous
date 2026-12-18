@@ -1,100 +1,79 @@
 /**
- * Single source of truth for every URL, brand string, and default used by
- * the SEO layer (metadata, JSON-LD, sitemap, robots.txt).
+ * Single source of truth for every URL, brand string, and default used by the
+ * personal portfolio's SEO layer (metadata, JSON-LD, sitemap, robots.txt).
  *
- * Why this file exists: before this, the same values were hand-typed in
- * five different files (app/layout.tsx, app/sitemap.ts, app/page.tsx,
- * (blog)/posts/page.tsx, etc.) with inconsistent casing —
- * "https://blog.Kinetous.com" in one place, "https://blog.kinetous.com" in
- * another, "https://Kinetous.com" in a third. Domains are technically
- * case-insensitive, but inconsistent casing breaks exact-string canonical
- * matching, JSON-LD @id cross-references between schema blocks, and any
- * tooling that compares URLs as strings (Search Console, dedupe logic,
- * Open Graph scrapers). Import from here everywhere instead of retyping.
+ * Import from here everywhere instead of retyping URLs — inconsistent casing
+ * or divergent domains break canonical matching and JSON-LD @id stitching.
  */
 
-// The blog itself — this Next.js app is deployed here.
-export const SITE_URL = "https://blog.kinetous.com";
+// The personal portfolio — this Next.js app is deployed here.
+// TODO: confirm the final subdomain before launch; every canonical, OG URL and
+// JSON-LD @id in this app derives from this constant.
+export const SITE_URL = "https://qamar.kinetous.com";
 
-// The parent company site (separate deployment, referenced via sameAs /
-// parentOrganization links in JSON-LD, not the URL of any page in *this* app).
+// The parent company site and blog (separate deployments, referenced via
+// sameAs / parentOrganization links in JSON-LD, not URLs of this app).
 export const COMPANY_URL = "https://kinetous.com";
-
-export const SITE_NAME = "Kinetous Blog";
 export const COMPANY_NAME = "Kinetous";
+export const BLOG_URL = "https://blog.kinetous.com";
 
-export const DEFAULT_TITLE =
-    "Kinetous Blog — Automations for Shopify E-Commerce Businesses";
-export const TITLE_TEMPLATE = "%s | Kinetous Blog";
+export const SITE_NAME = "Qamar Zia";
+export const PERSON_NAME = "Qamar Zia";
+export const PERSON_ROLE = "Fullstack Product Engineer — Applied AI";
+
+export const DEFAULT_TITLE = "Qamar Zia — Fullstack Product Engineer";
+export const TITLE_TEMPLATE = "%s | Qamar Zia";
 
 export const DEFAULT_DESCRIPTION =
-    "The engineering, experiments, systems, and lessons behind building an AI-native e-commerce business — from Kinetous.";
+    "I engineer end-to-end software products, combining modern web technologies, backend architecture, integrations and applied AI to turn complex ideas into reliable software.";
 
-export const HOME_OG_TITLE =
-    "Kinetous — AI Native FullStack E-Commerce Stores and AI Automations";
-export const HOME_OG_DESCRIPTION =
-    "From custom full-stack online stores to advanced internal tools and automated pipelines — we build high-converting systems that grow your business.";
+export const HOME_OG_TITLE = "Qamar Zia — Fullstack Product Engineer";
+export const HOME_OG_DESCRIPTION = DEFAULT_DESCRIPTION;
 
-// Square-ish mark used for schema.org Organization.logo and app icons.
-// NOTE: schema.org / Google prefer a raster logo (PNG/JPG, min 112x112, ideally
-// square). Swap this for a real PNG export of the mark once one exists —
-// SVG works for most consumers but isn't guaranteed to render in all
-// rich-result surfaces.
+// Square-ish mark used for schema.org Person/ProfilePage and app icons.
 export const LOGO_PATH = "/logo black circle.svg";
 
 // 1200x630 social preview card used as the default OG/Twitter image.
-export const DEFAULT_OG_IMAGE_PATH = "/blog og image.png";
+export const DEFAULT_OG_IMAGE_PATH = "/og image.png";
 
 export const KEYWORDS = [
-    "web developer Pakistan",
-    "Next.js developer Pakistan",
-    "e-commerce development Pakistan",
-    "custom web app Pakistan",
-    "AI web development Pakistan",
+    "Qamar Zia",
+    "fullstack product engineer",
+    "applied AI engineer",
+    "Next.js developer",
+    "AI-powered products",
+    "e-commerce automation engineer",
     "freelance developer Pakistan",
-    "online store development Pakistan",
-    "WooCommerce developer Pakistan",
-    "Next.js e-commerce store",
-    "custom website Pakistan",
-    "software development agency Pakistan",
-    "hire React developers Lahore",
-    "Pakistan technology partners",
+    "Lahore software engineer",
 ];
 
 export const AUTHORS = [
-    { name: COMPANY_NAME, url: "https://www.linkedin.com/company/Kinetous/" },
     {
-        name: "Qamar Zia",
+        name: PERSON_NAME,
         url: "https://www.linkedin.com/in/qamar-zia-32389537b/",
     },
 ];
 
-export const SOCIAL_LINKS = AUTHORS.map((a) => a.url);
+export const SOCIAL_LINKS = {
+    linkedin: "https://www.linkedin.com/in/qamar-zia-32389537b/",
+    linkedinCompany: "https://www.linkedin.com/company/Kinetous/",
+    github: "https://github.com/qamarzia",
+    // Set the real resume URL before launch (public PDF link).
+    resume: "/resume",
+};
 
-// TODO: set to the real Search Console verification token before launch.
+export const CONTACT_EMAIL = "qamar@kinetous.com";
+
 export const GOOGLE_SITE_VERIFICATION =
     "google-site-verification-placeholder-code";
-
-// TODO: replace with the real business phone number before launch — schema.org
-// LocalBusiness/ProfessionalService listings with placeholder telephone
-// numbers can get flagged in manual reviews and hurt local-pack eligibility.
-export const BUSINESS_PHONE = "+92-324-6632409";
-
-export const BUSINESS_ADDRESS = {
-    locality: "Lahore",
-    region: "Punjab",
-    country: "PK",
-    latitude: "31.5204",
-    longitude: "74.3587",
-};
 
 /** JSON-LD @id anchors, kept together so every schema block references the
  * exact same identifiers and Google can stitch the graph together. */
 export const SCHEMA_IDS = {
-    organization: `${COMPANY_URL}/#organization`,
-    localBusiness: `${COMPANY_URL}/#localbusiness`,
+    person: `${SITE_URL}/#person`,
     website: `${SITE_URL}/#website`,
     blog: `${SITE_URL}/#blog`,
+    profile: `${SITE_URL}/#profile`,
 };
 
 export function absoluteUrl(path: string): string {

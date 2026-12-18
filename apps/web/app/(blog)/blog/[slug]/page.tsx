@@ -18,7 +18,7 @@ import BackButton from "../../components/back-button";
 
 type BlogContent = Parameters<typeof BlogBody>[0]["content"];
 
-function parseBody(body: string | null): BlogContent {
+function parseBody(body: string | null | undefined): BlogContent {
   if (!body) return { type: "doc", content: [] };
   try {
     return JSON.parse(body) as BlogContent;

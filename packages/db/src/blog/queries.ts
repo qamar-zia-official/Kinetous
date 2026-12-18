@@ -1,10 +1,11 @@
 "use server";
 
+import { desc, eq } from "drizzle-orm";
+import { createBlogQueries } from "@repo/blog-core/queries";
 import { db } from "../index";
 import { blogTable } from "../schemas/schema";
-import { and, desc, eq, sql } from "drizzle-orm";
 
-const PAGE_SIZE = 9;
+const queries = createBlogQueries({ db, blogTable });
 
 export async function getPublishedPosts({
     page = 1,
@@ -13,70 +14,18 @@ export async function getPublishedPosts({
     page?: number;
     tag?: string | null;
 }) {
-    // NOTE: this assumes `tags` is a Postgres text[] column. If it's jsonb,
-    // swap the containment check for `sql`${blogTable.tags} @> ${JSON.stringify([tag])}::jsonb``.
-    const where = tag
-        ? and(
-              eq(blogTable.visible, true),
-              sql`${blogTable.tags} @> ARRAY[${tag}]::text[]`,
-          )
-        : eq(blogTable.visible, true);
-
-    const [posts, countRows] = await Promise.all([
-        db
-            .select()
-            .from(blogTable)
-            .where(where)
-            .orderBy(desc(blogTable.publishedAt))
-            .limit(PAGE_SIZE)
-            .offset((page - 1) * PAGE_SIZE),
-        db
-            .select({ count: sql<number>`count(*)` })
-            .from(blogTable)
-            .where(where),
-    ]);
-
-    const total = Number(countRows[0]?.count ?? 0);
-
-    return {
-        posts,
-        totalPages: Math.max(1, Math.ceil(total / PAGE_SIZE)),
-    };
+    return queries.getPublishedPosts({ page, tag });
 }
 
 export async function getAllTags(): Promise<string[]> {
-    const rows = await db
-        .select({ tags: blogTable.tags })
-        .from(blogTable)
-        .where(eq(blogTable.visible, true));
-    return Array.from(new Set(rows.flatMap((r) => r.tags ?? []))).sort();
+    return queries.getAllTags();
 }
 
 export async function getAllPublishedPosts() {
-    // NOTE: this assumes `tags` is a Postgres text[] column. If it's jsonb,
-    // swap the containment check for `sql`${blogTable.tags} @> ${JSON.stringify([tag])}::jsonb``.
-    const where = eq(blogTable.visible, true);
-
-    const [posts, countRows] = await Promise.all([
-        db
-            .select()
-            .from(blogTable)
-            .where(where)
-            .orderBy(desc(blogTable.publishedAt)),
-        db
-            .select({ count: sql<number>`count(*)` })
-            .from(blogTable)
-            .where(where),
-    ]);
-
-    const total = Number(countRows[0]?.count ?? 0);
-
-    return {
-        posts,
-        totalPages: Math.max(1, Math.ceil(total / PAGE_SIZE)),
-    };
+    return queries.getAllPublishedPosts();
 }
 
+// Author-specific listing only exists on the user-backed (web) blog.
 export async function getPostsByAuthor(authorId: string) {
     return db
         .select()

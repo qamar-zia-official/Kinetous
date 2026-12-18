@@ -1,29 +1,16 @@
 "use server";
 
-import { count } from "drizzle-orm";
+import { createBlogQueries } from "@repo/blog-core/queries";
 import { db } from "../index";
 import { blogTable } from "../schemas/schema";
-import { ok, fail, type ActionResult } from "./result";
+
+const queries = createBlogQueries({ db, blogTable });
 
 export async function getBlogs(
-  page: number,
-  limit: number
+    page: number,
+    limit: number,
 ): Promise<
-  ActionResult<{ blogs: (typeof blogTable.$inferSelect)[]; total: number }>
+    Awaited<ReturnType<typeof queries.getBlogs>>
 > {
-  try {
-    const [blogs, totalResult] = await Promise.all([
-      db
-        .select()
-        .from(blogTable)
-        .limit(limit)
-        .offset(limit * page)
-        .orderBy(blogTable.updatedAt),
-      db.select({ value: count() }).from(blogTable),
-    ]);
-
-    return ok({ blogs, total: totalResult[0]?.value ?? 0 });
-  } catch (e) {
-    return fail(e);
-  }
+    return queries.getBlogs(page, limit);
 }

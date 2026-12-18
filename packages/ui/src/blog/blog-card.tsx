@@ -2,10 +2,24 @@ import Link from "next/link";
 import { Card, CardContent, CardFooter, CardHeader } from "../card";
 import { Badge } from "../badge";
 import { getReadingTime } from "../lib/reading-time";
-import type { blogTable } from "@repo/db/schemas/schema";
 import BlogCardImage from "./blog-card-image"
 
-type BlogCardPost = typeof blogTable.$inferSelect;
+/**
+ * Structural subset of a blog row, kept local so this component stays
+ * presentational and works with rows from either blog database
+ * (@repo/db or @repo/portfolio-db) without importing a drizzle schema.
+ */
+type BlogCardPost = {
+    id: string;
+    title: string;
+    slug: string;
+    excerpt: string;
+    coverImage: string;
+    visible?: boolean;
+    publishedAt?: Date | null;
+    tags?: string[] | null;
+    body?: string | null;
+};
 
 // Your Cloudinary upload button stores the full widget response as a JSON
 // string in coverImage (see onSuccess in page.tsx) — pull the public_id

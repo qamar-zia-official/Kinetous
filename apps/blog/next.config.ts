@@ -7,6 +7,19 @@ const nextConfig: NextConfig = {
     turbopack: {
         root: "../../",
     },
+    async redirects() {
+        return [
+            // The publish editor lives at /publish/[target]/[blogSlug] so one
+            // app can serve both blog databases. Old /publish/<slug> links keep
+            // working and land on the Kinetous (web) blog, which is where they
+            // were written before the second destination existed.
+            {
+                source: "/publish/:slug",
+                destination: "/publish/web/:slug",
+                permanent: false,
+            },
+        ];
+    },
     async headers() {
         return [
             {

@@ -18,6 +18,7 @@
     "@repo/auth": "workspace:*",
     "@repo/db": "workspace:*",
     "@repo/hooks": "workspace:*",
+    "@repo/portfolio-db": "workspace:*",
     "@repo/ui": "workspace:*",
     "@streamdown/cjk": "^1.0.3",
     "@streamdown/code": "^1.1.1",
